@@ -1,0 +1,38 @@
+# Internal / local-only directories (not pushed to public repo)
+.company/
+.guild-config/
+.obsidian/
+report/
+
+# Keep only the public protocol specification inside docs/
+docs/*
+!docs/PROTOCOL_SPECIFICATION.md
+
+# ESP-IDF build & temporary artifacts (out-of-tree & fallback)
+autogen/
+**/build/
+**/sdkconfig
+**/sdkconfig.old
+**/managed_components/
+**/.cache/
+
+# Android / Gradle build & local SDK config
+src/app/android_rfid_gw/.gradle/
+src/app/android_rfid_gw/local.properties
+src/app/android_rfid_gw/app/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# C/Host test build artifacts
+*.o
+*.elf
+*.bin
+*.map
+*.out
+
+# OS & Editor clutter
+.DS_Store
+.vscode/
+.idea/

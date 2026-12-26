@@ -1,0 +1,32 @@
+menu "MCU1 Gateway Configuration"
+
+    config GW_NAME
+        string "Gateway BLE / Logical Name"
+        default "ESP32_RFID_GW"
+        help
+            Human-readable name printed in boot banner and used for BLE advertising.
+
+    config GW_I2C_FREQ_HZ
+        int "I2C Master Bus Frequency (Hz)"
+        range 10000 100000
+        default 50000
+        help
+            Standard Mode frequency (50 kHz for multi-node breadboard jumper reliability).
+
+    menu "GPIO Pin Mapping (Mtiny ESP32-WROOM-32E)"
+
+        config GW_PIN_I2C_SDA
+            int "I2C Master SDA GPIO"
+            default 21
+
+        config GW_PIN_I2C_SCL
+            int "I2C Master SCL GPIO"
+            default 22
+
+        config GW_PIN_IRQ
+            int "Shared Active-LOW IRQ Input GPIO"
+            default 25
+
+    endmenu
+
+endmenu

@@ -1,0 +1,17 @@
+#ifndef GW_CONFIG_H
+#define GW_CONFIG_H
+
+/* FreeRTOS Priorities & Stack Sizes per PRD-001 §3.6 */
+#define GW_TASK_PRIO_IRQ_EVENT    7
+#define GW_TASK_PRIO_I2C_MASTER   6
+#define GW_TASK_PRIO_BLE_HOST     5
+#define GW_TASK_PRIO_BLE_NOTIFY   4
+#define GW_TASK_PRIO_UART_CLI     3
+
+#define GW_TASK_STACK_IRQ_EVENT   4096
+#define GW_TASK_STACK_I2C_MASTER  4096
+#define GW_TASK_STACK_BLE_HOST    4096
+#define GW_TASK_STACK_BLE_NOTIFY  3072
+#define GW_TASK_STACK_UART_CLI    4096
+
+#endif /* GW_CONFIG_H */

@@ -1,0 +1,70 @@
+menu "MCU2 Node Configuration"
+
+    config NODE_NAME
+        string "Node Logical Name"
+        default "MCU2_NODE1"
+        help
+            Human-readable name printed in boot banner and logs.
+
+    config NODE_I2C_ADDR
+        hex "I2C Slave Address (7-bit)"
+        range 0x08 0x77
+        default 0x20
+        help
+            7-bit I2C address of this ESP32-S node (0x20 for Node 1, 0x21 for Node 2).
+
+    config NODE_VID
+        hex "Vendor ID (16-bit)"
+        range 0x0000 0xFFFF
+        default 0x1A86
+        help
+            16-bit Vendor ID exposed in Identity Register 0x00.
+
+    config NODE_DID
+        hex "Device ID (16-bit)"
+        range 0x0000 0xFFFF
+        default 0x0001
+        help
+            16-bit Device ID exposed in Identity Register 0x00 (0x0001 for Node 1, 0x0002 for Node 2).
+
+    menu "GPIO Pin Mapping (ESP32-S NodeMCU-32 V1.3)"
+
+        config NODE_PIN_SPI_SCK
+            int "RC522 VSPI SCK GPIO"
+            default 18
+
+        config NODE_PIN_SPI_MISO
+            int "RC522 VSPI MISO GPIO"
+            default 19
+
+        config NODE_PIN_SPI_MOSI
+            int "RC522 VSPI MOSI GPIO"
+            default 23
+
+        config NODE_PIN_SPI_CS
+            int "RC522 VSPI CS (SDA) GPIO"
+            default 5
+
+        config NODE_PIN_RC522_RST
+            int "RC522 RST GPIO"
+            default 4
+
+        config NODE_PIN_I2C_SDA
+            int "I2C Slave SDA GPIO (Phase 2)"
+            default 21
+
+        config NODE_PIN_I2C_SCL
+            int "I2C Slave SCL GPIO (Phase 2)"
+            default 22
+
+        config NODE_PIN_IRQ
+            int "Shared Open-Drain IRQ GPIO (Phase 2)"
+            default 25
+
+        config NODE_PIN_BUZZER
+            int "Active Buzzer GPIO"
+            default 27
+
+    endmenu
+
+endmenu
